@@ -232,7 +232,7 @@ export default function StaffPage() {
                     <div className="flex items-center gap-3 flex-wrap">
                       <span className="bg-ink text-paper font-mono text-xs font-bold px-2.5 py-0.5">Previsto: {a.time}</span>
                       <span className={`font-mono text-xs font-bold ${vet ? "text-retro-cyan" : "text-pink-pop"}`}>
-                        // {a.service?.name}
+                        {a.service?.name}
                       </span>
                     </div>
                     <span className={`px-2 py-0.5 border border-ink font-mono text-xs font-bold ${done ? "bg-emerald-600 text-white" : "bg-paper-dark"}`}>

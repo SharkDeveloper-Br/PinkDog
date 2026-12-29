@@ -127,7 +127,7 @@ components:
 
 # Design System: Agenda Pet
 
-Scope: this file documents the **product's** world ("Agenda Pet", provisional name, set in `src/lib/config.ts`), the "Caderno de Agenda" world first built on `/para-clinicas`. Its CSS lives under the `.ap` scope in `src/app/globals.css` and its fonts are loaded per route as `--ap-font-sys` and `--ap-font-pen`. The fictional demo clinic "Pink Dog" has a separate skin; see the last section. Do not mix the two.
+Scope: this file documents the **product's** world ("Agenda Pet", provisional name, set in `src/lib/config.ts`), the "Caderno de Agenda" world first built on `/para-clinicas`. Its CSS lives under the `.ap` scope in `src/app/globals.css` and its fonts are loaded per route as `--ap-font-sys` and `--ap-font-pen`. The fictional demo petshop "Pink Dog" uses this same world through the `.pd` layer; see the last section.
 
 ## Overview
 
@@ -271,9 +271,14 @@ On first view (IntersectionObserver at 40%), each pen entry gets a 3px pen-blue 
 - **Don't** use the pastel paw-print "cute pet" look.
 - **Don't** use yellow or green for divider tabs, badges or decoration.
 - **Don't** use pen script for buttons, labels or navigation.
-- **Don't** bring in the Pink Dog demo skin's paper (#F1ECDE), pink (#F05D84), Bebas Neue/Syne/JetBrains Mono, or hard offset shadows.
+- **Don't** bring back the old Pink Dog look: paper (#F1ECDE), pink (#F05D84), Bebas Neue/Syne/JetBrains Mono, or hard offset shadows.
 - **Don't** invent prices, client logos, ratings or results.
 
-## Demo clinic skin (Pink Dog): not this system
+## Demo screens (Pink Dog): same system
 
-The rest of the app (`/`, `/login`, `/cadastro`, `/cliente`, `/staff`, `/admin`, `/motorista`) is the **fictional demo clinic "Pink Dog"**. It runs inside the product, but it is not the product's design system. Its skin is defined in `tailwind.config.ts` and the unscoped rules of `src/app/globals.css`. It is a retro-brutalist look: paper `#F1ECDE` (plus `#E6DFCE` / `#F7F4EB`) with a dot-grid, ink `#181818`, pink `#F05D84` (also `#FFAEC0`, `#E2596A`, `#6EBDC3`, `#E6A535`, `#2E8B57`), and Bebas Neue / Space Grotesk / JetBrains Mono / Architects Daughter / Syne loaded in `src/app/layout.tsx`. It uses hard offset shadows (`4px 4px 0 #181818` and variants). The demo skin stands in for "a client's own brand", and each future client gets its own. Never use its tokens in `.ap` product surfaces, and never use `.ap` tokens to restyle the demo clinic.
+Since 2026-12-29 the demo (`/demo`, `/cadastro`, `/cliente`, `/staff`, `/admin`, `/admin/hr`, `/motorista`) shares the product design, so a visitor who goes from the landing page to the demo does not feel they changed sites. "Pink Dog" survives only as the name of the fictional petshop.
+
+- `src/components/demo/DemoSkin.tsx` wraps those routes in `.ap .pd` through their `layout.tsx`.
+- The `.pd` block in `src/app/globals.css` maps the old utility classes still in the markup (`bg-pink-pop`, `font-syne`, `border-ink`...) to `--ap-*` tokens. In new code use the `--ap-*` tokens directly.
+- Status fills: white = scheduled, light blue = in progress, pen blue = ready, pale green = finished. Highlighter green stays for Pet Táxi only.
+- The old retro-brutalist screens are saved in `referencias/demo-design-antigo/`.

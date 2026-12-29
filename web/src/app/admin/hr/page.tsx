@@ -1,4 +1,5 @@
 "use client";
+import DemoBar from "@/components/demo/DemoBar";
 import { useEffect, useState } from "react";
 import type { StaffMember, Client, Pet, Appointment } from "@/lib/types";
 
@@ -75,6 +76,8 @@ export default function HrPage() {
   }
 
   return (
+    <>
+    <DemoBar />
     <main className="min-h-screen p-4 md:p-8">
       {/* Header */}
       <header className="w-full max-w-7xl mx-auto mb-6 bg-white border-[3px] border-[#18181B] shadow-[5px_5px_0px_#18181B] p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
@@ -196,7 +199,7 @@ export default function HrPage() {
                       
                     </td>
                     <td className="p-4">
-                      <a href={`https://wa.me/55${cli.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="text-zinc-800 hover:text-pink-600 font-bold underline decoration-pink-300">{cli.phone}</a>
+                      <a href={`https://wa.me/55${cli.phone.replace(/\D/g, "")}`} target="_blank" rel="noopener noreferrer" className="whitespace-nowrap text-zinc-800 hover:text-pink-600 font-bold underline decoration-pink-300">{cli.phone}</a>
                     </td>
                     <td className="p-4">
                       {cli.pets?.map((p) => (
@@ -331,5 +334,6 @@ export default function HrPage() {
         </div>
       )}
     </main>
+    </>
   );
 }

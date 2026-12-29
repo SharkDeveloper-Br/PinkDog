@@ -86,7 +86,6 @@ export default function CadastroPage() {
   }
 
   const speciesLabel = petSpecies === "DOG" ? "Cachorro" : petSpecies === "CAT" ? "Gato" : "Outro";
-  const tagId = `PD-${Math.floor(100 + Math.random() * 900)}`;
 
   return (
     <main className="min-h-screen bg-paper text-ink p-4 md:p-8">
@@ -111,9 +110,6 @@ export default function CadastroPage() {
           <a href="/login" className="px-3 py-1.5 text-xs font-mono font-bold bg-zinc-100 border-2 border-ink hover:bg-zinc-200 transition">
             Entrar
           </a>
-          <span className="px-3 py-1.5 text-xs font-mono font-bold bg-yellow-200 border-2 border-ink">
-            Registro automático
-          </span>
         </div>
       </header>
 
@@ -135,7 +131,7 @@ export default function CadastroPage() {
                     required
                     value={tutorName}
                     onChange={(e) => setTutorName(e.target.value)}
-                    placeholder="Ex: Igor Torres"
+                    placeholder="Ex: Ana Souza"
                     className="w-full p-3 bg-zinc-50 border-2 border-ink font-mono text-sm focus:outline-none focus:ring-2 focus:ring-pink-pop focus:bg-white"
                   />
                 </div>
@@ -316,7 +312,6 @@ export default function CadastroPage() {
                           maxLength={9}
                           className="w-full p-2.5 bg-white border-2 border-ink font-mono text-xs focus:ring-2 focus:ring-yellow-400"
                         />
-                        <button type="button" className="px-2 bg-ink text-white text-xs font-mono font-bold">Buscar</button>
                       </div>
                     </div>
                     <div className="sm:col-span-2">
@@ -392,7 +387,6 @@ export default function CadastroPage() {
                 className="w-full py-4 bg-pink-pop hover:bg-[#e04a70] text-black font-syne font-black text-lg border-[3px] border-ink shadow-brutal-lg hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
               >
                 <span>{loading ? "Cadastrando..." : "Concluir cadastro do pet"}</span>
-                <span className="font-mono text-base">▶</span>
               </button>
             </div>
           </form>
@@ -401,14 +395,10 @@ export default function CadastroPage() {
         {/* Preview */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono font-bold uppercase text-zinc-500"></span>
             <span className="text-lg font-bold text-white">Pré-visualização do crachá</span>
           </div>
 
           <div className="bg-white border-[3px] border-ink shadow-[5px_5px_0px_#EC4899] relative overflow-hidden p-6">
-            <div className="absolute -right-6 -bottom-6 text-8xl font-syne font-black opacity-5 pointer-events-none select-none">
-              PINK
-            </div>
             <div className="flex justify-between items-start border-b-2 border-ink pb-4 mb-4">
               <div>
                 <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">Pink Dog hospital & spa</div>
@@ -421,7 +411,6 @@ export default function CadastroPage() {
                 }`}>
                   {sector === "SPA" ? "Spa & banho" : "Clínica vet"}
                 </span>
-                <div className="text-[10px] font-mono text-zinc-400 mt-1">TAG #{tagId}</div>
               </div>
             </div>
             <div className="space-y-3 font-mono text-xs">
@@ -463,7 +452,6 @@ export default function CadastroPage() {
                 Cadastro digital<br />
                 Sistema integrado de cadastro
               </div>
-              <div className="font-mono text-xl tracking-widest font-black select-none">||| | |||| | ||</div>
             </div>
           </div>
 

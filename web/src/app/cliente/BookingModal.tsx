@@ -97,7 +97,7 @@ export default function BookingModal({ isOpen, onClose, pets, onSuccess }: Booki
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (!petId || !serviceId || !date || !selectedTime) {
-      setError("Preencha todos os campos e selecione um horario.");
+      setError("Preencha todos os campos e selecione um horário.");
       return;
     }
 
@@ -176,7 +176,7 @@ export default function BookingModal({ isOpen, onClose, pets, onSuccess }: Booki
               <option value="">Selecione um serviço</option>
               {services.map((svc) => (
                 <option key={svc.id} value={svc.id}>
-                  {svc.name} — R$ {svc.price.toFixed(2)} ({svc.durationMin}min)
+                  {svc.name} — R$ {svc.price.toFixed(2).replace(".", ",")} ({svc.durationMin}min)
                 </option>
               ))}
             </select>
@@ -290,7 +290,7 @@ export default function BookingModal({ isOpen, onClose, pets, onSuccess }: Booki
           {/* OBSERVACOES */}
           <div>
             <div className="flex items-center gap-2 mb-1">
-              <span className="w-5 h-5 bg-[#18181B] text-white flex items-center justify-center font-mono font-bold text-[10px]">5</span>
+              <span className="w-5 h-5 bg-[#18181B] text-white flex items-center justify-center font-mono font-bold text-[10px]">{date ? 5 : 4}</span>
               <label className="font-bold text-zinc-800 uppercase text-[11px]">Observações (opcional)</label>
             </div>
             <textarea

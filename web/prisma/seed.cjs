@@ -58,7 +58,7 @@ async function main() {
         userId: vet.id,
         name: 'Dra. Camila Pink',
         sector: 'VET',
-        roleTitle: 'Medica Veterinaria Chefe',
+        roleTitle: 'Médica Veterinária Chefe',
         crmv: 'CRMV-SP 44.912',
         status: 'ACTIVE',
         permAdvanceStages: true,
@@ -80,9 +80,9 @@ async function main() {
 
   await prisma.service.createMany({
     data: [
-      { name: 'Banho Relax & Hidratacao', category: 'BATH', price: 65, durationMin: 60 },
-      { name: 'SPA & Tosa da Raca', category: 'GROOMING', price: 90, durationMin: 90 },
-      { name: 'Consulta Clinica Geral', category: 'VET_CONSULT', price: 140, durationMin: 30 },
+      { name: 'Banho Relax & Hidratação', category: 'BATH', price: 65, durationMin: 60 },
+      { name: 'SPA & Tosa da Raça', category: 'GROOMING', price: 90, durationMin: 90 },
+      { name: 'Consulta Clínica Geral', category: 'VET_CONSULT', price: 140, durationMin: 30 },
       { name: 'Vacina V10 / V8 Importada', category: 'VACCINE', price: 110, durationMin: 15 },
       { name: 'Check-up Preventivo Anual', category: 'CHECKUP', price: 290, durationMin: 45 },
     ],
@@ -103,7 +103,7 @@ async function main() {
       species: 'DOG',
       breed: 'Golden Retriever',
       weight: 31,
-      alert: 'Nao utilizar secador na potencia maxima',
+      alert: 'Não utilizar secador na potência máxima',
       clientId: client1.id,
     },
   })
@@ -117,11 +117,11 @@ async function main() {
 
   const pet2 = await prisma.pet.create({
     data: {
-      name: 'Pacoca',
+      name: 'Paçoca',
       species: 'DOG',
-      breed: 'Bulldog Frances',
+      breed: 'Bulldog Francês',
       weight: 12,
-      alert: 'Respiracao ruidosa tipica. Evitar estresse.',
+      alert: 'Respiração ruidosa típica. Evitar estresse.',
       clientId: client2.id,
     },
   })
@@ -171,7 +171,7 @@ async function main() {
         petId: pet2.id,
         serviceId: vetService.id,
         vetId: vet.id,
-        notes: 'Avaliacao de secrecao ocular cronica.',
+        notes: 'Avaliação de secreção ocular crônica.',
       },
       {
         date: today,

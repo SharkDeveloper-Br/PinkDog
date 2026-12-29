@@ -247,9 +247,6 @@ export default function ClienteDashboard() {
         {/* CARD DO PACIENTE */}
         {pet ? (
           <section className="bg-white border-[3px] border-ink shadow-brutal p-4 relative overflow-hidden">
-            <div aria-hidden className="absolute -right-4 -bottom-4 text-7xl font-syne font-black opacity-5 pointer-events-none select-none">
-              {pet.name}
-            </div>
             <div className="flex justify-between items-start mb-3 gap-2">
               <div className="flex items-center gap-3 min-w-0">
                 <div className="w-14 h-14 bg-yellow-200 border-2 border-ink flex items-center justify-center text-3xl shrink-0">
@@ -373,7 +370,7 @@ export default function ClienteDashboard() {
               <h2 className="text-sm font-syne font-black uppercase tracking-tight">Meus agendamentos</h2>
             </div>
             <span className="text-[10px] font-mono font-bold px-2 py-0.5 bg-sky-100 text-sky-900 border-2 border-ink">
-              {upcoming.length} PRÓXIMO(S)
+              {upcoming.length} {upcoming.length === 1 ? "próximo" : "próximos"}
             </span>
           </div>
 
@@ -411,7 +408,7 @@ export default function ClienteDashboard() {
               {past.length > 0 && (
                 <details className="pt-1">
                   <summary className="cursor-pointer text-[10px] font-bold text-zinc-500 uppercase py-1">
-                    // Histórico ({past.length})
+                    Histórico ({past.length})
                   </summary>
                   <div className="space-y-2 mt-2">
                     {past.slice(0, 8).map((ap) => (

@@ -174,15 +174,17 @@ html:has(.ap) body { background: #1f4fa8; }
 .pd :is(.text-\[9px\], .text-\[10px\]) { font-size: 12px; }
 .pd :is(.text-\[11px\], .text-xs) { font-size: 13.5px; line-height: 1.4; }
 .pd .text-sm { font-size: 15px; }
+.pd :is(input, select) { accent-color: var(--ap-pen); }
 .pd :focus-visible { outline-color: var(--ap-pen); outline-offset: 1px; }
 
 /* papel e linhas */
+.pd .min-h-screen.bg-paper { background: transparent; color: #fff; }
 .pd :is(.bg-white, .bg-paper, .bg-paper\/95) { background-color: #fff; color: var(--ap-ink); }
-.pd :is(.bg-zinc-50, .bg-zinc-100, .bg-paper-dark, .bg-paper-dark\/30, .bg-yellow-50, .bg-pink-50, .bg-sky-50) { background-color: #f3f6fc; color: var(--ap-ink); }
+.pd :is(.bg-yellow-100\/70, .bg-yellow-200\/80, .bg-emerald-50, .bg-emerald-50\/60, .bg-emerald-50\/80, .bg-zinc-50, .bg-zinc-100, .bg-paper-dark, .bg-paper-dark\/30, .bg-yellow-50, .bg-pink-50, .bg-sky-50) { background-color: #f3f6fc; color: var(--ap-ink); }
 .pd :is(.bg-zinc-200, .bg-zinc-200\/70, .bg-zinc-300, .bg-sky-100, .bg-sky-200, .bg-sky-300, .bg-sky-400) { background-color: #c9d8f0; color: var(--ap-ink); }
-.pd :is(.bg-pink-100, .bg-pink-200, .bg-red-100) { background-color: #ffd0d6; color: var(--ap-ink); }
-.pd :is(.bg-amber-50\/70, .bg-amber-100, .bg-amber-200, .bg-yellow-100, .bg-yellow-200, .bg-purple-200) { background-color: #e7e2ff; color: var(--ap-ink); }
-.pd :is(.bg-emerald-50, .bg-emerald-50\/60, .bg-emerald-50\/80, .bg-emerald-100, .bg-emerald-200, .bg-emerald-300, .bg-green-200) { background-color: #dfeee0; color: var(--ap-ink); }
+.pd .bg-red-100 { background-color: #ffd0d6; color: var(--ap-ink); }
+.pd :is(.bg-amber-50\/70, .bg-amber-100, .bg-amber-200, .bg-yellow-100, .bg-yellow-200, .bg-purple-200, .bg-pink-100, .bg-pink-200) { background-color: #dfe8fb; color: var(--ap-ink); }
+.pd :is(.bg-emerald-100, .bg-emerald-200, .bg-emerald-300, .bg-green-200) { background-color: #dfeee0; color: var(--ap-ink); }
 .pd [class*="shadow"] { box-shadow: none; }
 .pd :is(.border, .border-2, .border-4, .border-\[3px\], .border-t, .border-b, .border-t-2, .border-b-2, .border-b-\[3px\]):not(.border-red-600, .border-red-400) { border-color: var(--ap-rule); }
 .pd :is(.border-4, .border-\[3px\]) { border-width: 2px; }

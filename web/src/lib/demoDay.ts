@@ -9,10 +9,12 @@ type Sample = {
 
 // Pets extras (fictícios). "tutor" é o pet da conta de demonstração do tutor.
 const PETS = [
-  { key: "paola", tutor: "Paola Ferraz", address: "Rua Harmonia, 310, Vila Madalena", pet: "Biscoito", species: "DOG", breed: "Shih Tzu", weight: 6, alert: "Pele sensível: só shampoo neutro" },
-  { key: "renato", tutor: "Renato Alves", address: "Rua Cardeal Arcoverde, 1200, Pinheiros", pet: "Thor", species: "DOG", breed: "Labrador", weight: 29, alert: null },
-  { key: "sonia", tutor: "Sônia Prado", address: null, pet: "Mia", species: "CAT", breed: "Siamês", weight: 4, alert: "Fica nervosa perto de cachorro" },
-  { key: "lucas", tutor: "Lucas Moreira", address: "Rua Fradique Coutinho, 845, Pinheiros", pet: "Amora", species: "DOG", breed: "Poodle", weight: 7, alert: null },
+  { key: "paola", phone: "(11) 90000-7701", tutor: "Paola Ferraz", address: "Rua Harmonia, 310, Vila Madalena", pet: "Biscoito", species: "DOG", breed: "Shih Tzu", weight: 6, alert: "Pele sensível: só shampoo neutro" },
+  { key: "renato", phone: "(11) 90000-7702", tutor: "Renato Alves", address: "Rua Cardeal Arcoverde, 1200, Pinheiros", pet: "Thor", species: "DOG", breed: "Labrador", weight: 29, alert: null },
+  { key: "sonia", phone: "(11) 90000-7703", tutor: "Sônia Prado", address: null, pet: "Mia", species: "CAT", breed: "Siamês", weight: 4, alert: "Fica nervosa perto de cachorro" },
+  { key: "bia", phone: "(11) 90000-7705", tutor: "Bia Monteiro", address: null, pet: "Nina", species: "DOG", breed: "Lhasa Apso", weight: 7, alert: null },
+  { key: "caio", phone: "(11) 90000-7706", tutor: "Caio Teles", address: "Rua Mourato Coelho, 510, Pinheiros", pet: "Fred", species: "DOG", breed: "Beagle", weight: 13, alert: null },
+  { key: "lucas", phone: "(11) 90000-7704", tutor: "Lucas Moreira", address: "Rua Fradique Coutinho, 845, Pinheiros", pet: "Amora", species: "DOG", breed: "Poodle", weight: 7, alert: null },
 ];
 
 // 11:00, 16:00 e 17:00 ficam livres para quem quiser agendar na demo.
@@ -22,8 +24,8 @@ const DAY: Sample[] = [
   { time: "09:00", status: "READY", category: "GROOMING", pet: "paola", paid: true, notes: "Tosa bebê, laço azul." },
   { time: "10:00", status: "IN_PROGRESS", category: "BATH", pet: "tutor", notes: "Secador na potência baixa." },
   { time: "10:30", status: "IN_PROGRESS", category: "VET_CONSULT", pet: "lucas", notes: "Avaliar coceira na orelha direita." },
-  { time: "14:00", status: "SCHEDULED", category: "GROOMING", pet: "renato" },
-  { time: "15:00", status: "SCHEDULED", category: "VET_CONSULT", pet: "paola", notes: "Retorno da dermatologia." },
+  { time: "14:00", status: "SCHEDULED", category: "GROOMING", pet: "bia" },
+  { time: "15:00", status: "SCHEDULED", category: "VET_CONSULT", pet: "caio", notes: "Retorno da dermatologia." },
 ];
 
 const STEP: Record<string, number> = { SCHEDULED: 0, WAITING: 0, IN_PROGRESS: 1, FINISHING: 2, READY: 3, COMPLETED: 3 };
@@ -48,13 +50,13 @@ export async function ensureDemoDay(tenantId: string, tutorEmail: string) {
     // Sem endereço o tutor não entra na rota do Pet Táxi
     if (!tutor.address) await prisma.client.update({ where: { id: tutor.id }, data: { address: "Rua das Acácias, 120, Pinheiros" } });
   }
-  for (const [i, p] of PETS.entries()) {
+  for (const p of PETS) {
     const clientId = `demo-client-${p.key}`;
     const petId = `demo-pet-${p.key}`;
     await prisma.client.upsert({
       where: { id: clientId },
       update: {},
-      create: { id: clientId, tenantId, name: p.tutor, phone: `(11) 90000-000${i + 1}`, address: p.address },
+      create: { id: clientId, tenantId, name: p.tutor, phone: p.phone, address: p.address },
     });
     await prisma.pet.upsert({
       where: { id: petId },

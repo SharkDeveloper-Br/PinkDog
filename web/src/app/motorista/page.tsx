@@ -25,6 +25,7 @@ interface Ride {
   tutorName: string;
   tutorPhone: string;
   address: string;
+  arrived: boolean; // coleta de pet que já está em atendimento
 }
 
 function todayLocal() {
@@ -50,8 +51,8 @@ function buildRides(aps: Appointment[]): Ride[] {
     tutorPhone: a.pet?.client?.phone ?? "",
     address: a.pet?.client?.address ?? "",
   });
-  const pick = withAddr.map((a) => ({ ...base(a), id: `${a.id}-P`, shift: "MANHA" as Shift, time: shiftTime(a.time, -45) }));
-  const drop = withAddr.map((a) => ({ ...base(a), id: `${a.id}-D`, shift: "TARDE" as Shift, time: shiftTime(a.time, (a.service?.durationMin ?? 60) + 30) }));
+  const pick = withAddr.map((a) => ({ ...base(a), id: `${a.id}-P`, shift: "MANHA" as Shift, arrived: !["SCHEDULED", "WAITING"].includes(a.status), time: shiftTime(a.time, -45) }));
+  const drop = withAddr.map((a) => ({ ...base(a), id: `${a.id}-D`, shift: "TARDE" as Shift, arrived: false, time: shiftTime(a.time, (a.service?.durationMin ?? 60) + 30) }));
   const number = (list: Omit<Ride, "stop">[]) =>
     list.sort((x, y) => x.time.localeCompare(y.time)).map((r, i) => ({ ...r, stop: i + 1 }));
   return [...number(pick), ...number(drop)];
@@ -107,7 +108,7 @@ export default function MotoristaPage() {
 
   const rides = useMemo(() => buildRides(aps), [aps]);
   const list = rides.filter((r) => r.shift === shift);
-  const st = (r: Ride): RideStatus => status[r.id] ?? "PENDING";
+  const st = (r: Ride): RideStatus => status[r.id] ?? (r.arrived ? "DELIVERED" : "PENDING");
   const doneCount = list.filter((r) => st(r) === "DELIVERED").length;
   const pct = list.length ? Math.round((doneCount / list.length) * 100) : 0;
   const pending = (s: Shift) => rides.filter((r) => r.shift === s && st(r) !== "DELIVERED").length;
@@ -268,7 +269,7 @@ export default function MotoristaPage() {
                     <button type="button" onClick={() => update(r, "ON_BOARD")} className={`py-2.5 px-3 font-mono font-bold text-xs border-2 border-ink touch-press ${s === "ON_BOARD" ? "bg-purple-600 text-white ring-2 ring-black" : "bg-white hover:bg-purple-100"}`}>
                       2. Pet a bordo
                     </button>
-                    <button type="button" onClick={() => update(r, "DELIVERED")} className={`py-2.5 px-3 font-mono font-bold text-xs border-2 border-ink touch-press ${done ? "bg-emerald-600 text-white" : "bg-yellow-300 hover:bg-emerald-400"}`}>
+                    <button type="button" onClick={() => update(r, "DELIVERED")} className={`py-2.5 px-3 font-mono font-bold text-xs border-2 border-ink touch-press ${done ? "bg-yellow-300" : "bg-white hover:bg-zinc-100"}`}>
                       3. {r.shift === "MANHA" ? "Entregue na unidade" : "Devolvido ao tutor"}
                     </button>
                   </div>
