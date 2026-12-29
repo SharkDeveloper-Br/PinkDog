@@ -93,26 +93,26 @@ export default function CadastroPage() {
       {/* Header */}
       <header className="w-full max-w-6xl mx-auto mb-8 bg-white border-[3px] border-ink shadow-brutal-lg p-5 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 bg-pink-pop border-[3px] border-ink flex items-center justify-center font-title text-2xl font-black text-white">
+          <div className="w-12 h-12 bg-pink-pop border-[3px] border-ink flex items-center justify-center font-syne text-2xl font-black text-white">
             PD
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold bg-ink text-white px-2 py-0.5">// FORM_INDUCTION_V3</span>
-              <span className="text-xs font-mono text-zinc-500">NOVA ENTRADA NO SISTEMA</span>
+              <span className="text-xs font-mono font-bold bg-ink text-white px-2 py-0.5">Cadastro</span>
+              <span className="text-xs font-mono text-zinc-500">Leva 2 minutos</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-title font-black tracking-tight">CADASTRO DE PET & TUTOR</h1>
+            <h1 className="text-2xl md:text-3xl font-syne font-black tracking-tight">Cadastro de pet & tutor</h1>
           </div>
         </div>
         <div className="flex items-center gap-2">
-          <a href="/" className="px-3 py-1.5 text-xs font-mono font-bold bg-zinc-100 border-2 border-ink hover:bg-zinc-200 transition">
-            ← SITE
+          <a href="/demo" className="px-3 py-1.5 text-xs font-mono font-bold bg-zinc-100 border-2 border-ink hover:bg-zinc-200 transition">
+            ← Site
           </a>
           <a href="/login" className="px-3 py-1.5 text-xs font-mono font-bold bg-zinc-100 border-2 border-ink hover:bg-zinc-200 transition">
-            LOGIN
+            Entrar
           </a>
           <span className="px-3 py-1.5 text-xs font-mono font-bold bg-yellow-200 border-2 border-ink">
-            REGISTRO AUTOMÁTICO
+            Registro automático
           </span>
         </div>
       </header>
@@ -124,8 +124,8 @@ export default function CadastroPage() {
             {/* Bloco 01 */}
             <div className="border-b-2 border-ink pb-6">
               <div className="flex items-center gap-2 mb-4">
-                <span className="w-6 h-6 bg-ink text-white flex items-center justify-center font-mono font-bold text-xs">01</span>
-                <h2 className="font-title font-black text-lg tracking-tight uppercase">DADOS DO TUTOR (RESPONSÁVEL)</h2>
+                <span className="w-6 h-6 bg-ink text-white flex items-center justify-center font-mono font-bold text-xs">1</span>
+                <h2 className="font-syne font-black text-lg tracking-tight uppercase">Dados do tutor (responsável)</h2>
               </div>
               <div className="space-y-4">
                 <div>
@@ -180,8 +180,8 @@ export default function CadastroPage() {
             {/* Bloco 02 */}
             <div className="border-b-2 border-ink pb-6">
               <div className="flex items-center gap-2 mb-4">
-                <span className="w-6 h-6 bg-pink-pop text-black border-2 border-ink flex items-center justify-center font-mono font-bold text-xs">02</span>
-                <h2 className="font-title font-black text-lg tracking-tight uppercase">DADOS DO PACIENTE (PET)</h2>
+                <span className="w-6 h-6 bg-pink-pop text-black border-2 border-ink flex items-center justify-center font-mono font-bold text-xs">2</span>
+                <h2 className="font-syne font-black text-lg tracking-tight uppercase">Dados do paciente (pet)</h2>
               </div>
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -248,11 +248,11 @@ export default function CadastroPage() {
                   <div className="grid grid-cols-2 gap-3">
                     <label className="flex items-center gap-2 p-3 bg-pink-50 border-2 border-ink cursor-pointer hover:bg-pink-100 transition">
                       <input type="radio" name="sector" value="SPA" checked={sector === "SPA"} onChange={() => setSector("SPA")} className="w-4 h-4 accent-pink-600" />
-                      <span className="font-mono text-xs font-bold text-pink-900">🧼 SPA & Banho</span>
+                      <span className="font-mono text-xs font-bold text-pink-900">Spa & banho</span>
                     </label>
                     <label className="flex items-center gap-2 p-3 bg-sky-50 border-2 border-ink cursor-pointer hover:bg-sky-100 transition">
                       <input type="radio" name="sector" value="VET" checked={sector === "VET"} onChange={() => setSector("VET")} className="w-4 h-4 accent-sky-600" />
-                      <span className="font-mono text-xs font-bold text-sky-950">🩺 Clínica Veterinária</span>
+                      <span className="font-mono text-xs font-bold text-sky-950">Clínica Veterinária</span>
                     </label>
                   </div>
                 </div>
@@ -263,10 +263,10 @@ export default function CadastroPage() {
             <div className="pb-2">
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="w-6 h-6 bg-yellow-300 text-black border-2 border-ink flex items-center justify-center font-mono font-bold text-xs">03</span>
-                  <h2 className="font-title font-black text-lg tracking-tight uppercase">TRANSPORTE & LOGÍSTICA</h2>
+                  <span className="w-6 h-6 bg-yellow-300 text-black border-2 border-ink flex items-center justify-center font-mono font-bold text-xs">3</span>
+                  <h2 className="font-syne font-black text-lg tracking-tight uppercase">Transporte & logística</h2>
                 </div>
-                <span className="text-xs font-mono font-bold bg-ink text-yellow-300 px-2 py-0.5">VAN CLIMATIZADA</span>
+                <span className="text-xs font-mono font-bold bg-ink text-yellow-300 px-2 py-0.5">Van climatizada</span>
               </div>
               <div className="p-4 bg-yellow-50 border-2 border-ink mb-4">
                 <div className="font-bold text-sm text-zinc-900 mb-1">Deseja cadastrar o serviço de Pet Táxi?</div>
@@ -281,7 +281,7 @@ export default function CadastroPage() {
                       !hasPetTaxi ? "bg-ink text-white" : "bg-white text-zinc-700 hover:bg-zinc-100"
                     }`}
                   >
-                    ✕ NÃO, VOU LEVAR PESSOALMENTE
+                    Não, vou levar pessoalmente
                   </button>
                   <button
                     type="button"
@@ -290,7 +290,7 @@ export default function CadastroPage() {
                       hasPetTaxi ? "bg-yellow-300 text-black" : "bg-white text-zinc-700 hover:bg-yellow-100"
                     }`}
                   >
-                    🚐 SIM! CADASTRAR PET TÁXI
+                    Sim, cadastrar Pet Táxi
                   </button>
                 </div>
               </div>
@@ -302,7 +302,7 @@ export default function CadastroPage() {
                       <span className="text-sm">📍</span>
                       <span className="font-mono font-bold text-xs uppercase text-zinc-800">Endereço de Coleta & Entrega</span>
                     </div>
-                    <span className="text-[10px] font-mono text-zinc-600 font-bold bg-white px-2 py-0.5 border-2 border-ink">ROTA PINK VAN</span>
+                    <span className="text-[10px] font-mono text-zinc-600 font-bold bg-white px-2 py-0.5 border-2 border-ink">Coleta e entrega</span>
                   </div>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <div>
@@ -316,7 +316,7 @@ export default function CadastroPage() {
                           maxLength={9}
                           className="w-full p-2.5 bg-white border-2 border-ink font-mono text-xs focus:ring-2 focus:ring-yellow-400"
                         />
-                        <button type="button" className="px-2 bg-ink text-white text-xs font-mono font-bold">BUSCAR</button>
+                        <button type="button" className="px-2 bg-ink text-white text-xs font-mono font-bold">Buscar</button>
                       </div>
                     </div>
                     <div className="sm:col-span-2">
@@ -389,9 +389,9 @@ export default function CadastroPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-4 bg-pink-pop hover:bg-ink text-black hover:text-white font-title font-black text-lg border-[3px] border-ink shadow-brutal-lg hover:shadow-none hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
+                className="w-full py-4 bg-pink-pop hover:bg-[#e04a70] text-black font-syne font-black text-lg border-[3px] border-ink shadow-brutal-lg hover:translate-x-0.5 hover:translate-y-0.5 transition-all flex items-center justify-center gap-3 disabled:opacity-50"
               >
-                <span>{loading ? "CADASTRANDO..." : "CONCLUIR CADASTRO DO PET"}</span>
+                <span>{loading ? "Cadastrando..." : "Concluir cadastro do pet"}</span>
                 <span className="font-mono text-base">▶</span>
               </button>
             </div>
@@ -401,58 +401,58 @@ export default function CadastroPage() {
         {/* Preview */}
         <div className="lg:col-span-5 flex flex-col gap-4">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono font-bold uppercase text-zinc-500">// LIVE_TICKET_PREVIEW</span>
-            <span className="font-body text-lg text-pink-pop rotate-[-2deg]">Pré-visualização do crachá</span>
+            <span className="text-xs font-mono font-bold uppercase text-zinc-500"></span>
+            <span className="text-lg font-bold text-white">Pré-visualização do crachá</span>
           </div>
 
           <div className="bg-white border-[3px] border-ink shadow-[5px_5px_0px_#EC4899] relative overflow-hidden p-6">
-            <div className="absolute -right-6 -bottom-6 text-8xl font-title font-black opacity-5 pointer-events-none select-none">
+            <div className="absolute -right-6 -bottom-6 text-8xl font-syne font-black opacity-5 pointer-events-none select-none">
               PINK
             </div>
             <div className="flex justify-between items-start border-b-2 border-ink pb-4 mb-4">
               <div>
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">PINK DOG HOSPITAL & SPA</div>
-                <h3 className="text-2xl font-title font-black text-black">{petName.toUpperCase() || "NOME DO PET"}</h3>
+                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-zinc-500">Pink Dog hospital & spa</div>
+                <h3 className="text-2xl font-syne font-black text-black">{petName || "Nome do pet"}</h3>
                 <p className="text-xs font-mono text-zinc-600">{speciesLabel} • {petBreed || "Raça mista / SRD"}</p>
               </div>
               <div className="text-right">
                 <span className={`px-2.5 py-1 text-xs font-mono font-bold border-2 border-ink inline-block ${
                   sector === "SPA" ? "bg-pink-200 text-pink-900" : "bg-sky-200 text-sky-950"
                 }`}>
-                  {sector === "SPA" ? "SPA & BANHO" : "CLÍNICA VET"}
+                  {sector === "SPA" ? "Spa & banho" : "Clínica vet"}
                 </span>
                 <div className="text-[10px] font-mono text-zinc-400 mt-1">TAG #{tagId}</div>
               </div>
             </div>
             <div className="space-y-3 font-mono text-xs">
               <div className="bg-zinc-50 p-2.5 border-2 border-ink">
-                <span className="text-[10px] text-zinc-400 uppercase font-bold block">// TUTOR RESPONSÁVEL</span>
+                <span className="text-[10px] text-zinc-400 uppercase font-bold block">Tutor responsável</span>
                 <div className="font-bold text-zinc-900 text-sm">{tutorName || "Aguardando preenchimento..."}</div>
                 <div className="text-zinc-600">{tutorPhone || "—"}</div>
               </div>
               <div className="grid grid-cols-2 gap-2">
                 <div className="bg-zinc-50 p-2 border-2 border-ink">
-                  <span className="text-[10px] text-zinc-400 uppercase block font-bold">PORTE</span>
+                  <span className="text-[10px] text-zinc-400 uppercase block font-bold">Porte</span>
                   <span className="font-bold text-zinc-800">{petSize}</span>
                 </div>
                 <div className="bg-zinc-50 p-2 border-2 border-ink">
-                  <span className="text-[10px] text-zinc-400 uppercase block font-bold">IDADE</span>
+                  <span className="text-[10px] text-zinc-400 uppercase block font-bold">Idade</span>
                   <span className="font-bold text-zinc-800">{petAge || "—"}</span>
                 </div>
               </div>
               <div className={`p-3 border-2 border-ink ${hasPetTaxi ? "bg-yellow-100" : "bg-zinc-100 border-dashed"}`}>
                 <div className="flex items-center justify-between mb-1">
-                  <span className="text-[10px] font-bold uppercase text-zinc-500">// SERVIÇO DE TRANSPORTE</span>
+                  <span className="text-[10px] font-bold uppercase text-zinc-500">Serviço de transporte</span>
                   <span className={`px-1.5 py-0.5 text-[9px] font-bold ${
                     hasPetTaxi ? "bg-yellow-400 text-black border-2 border-ink" : "bg-zinc-300 text-zinc-700"
                   }`}>
-                    {hasPetTaxi ? "🚐 ROTA CONFIRMADA" : "DISPENSADO"}
+                    {hasPetTaxi ? "🚐 Rota confirmada" : "Dispensado"}
                   </span>
                 </div>
                 <p className="text-[11px] text-zinc-500">
                   {hasPetTaxi
                     ? (addressStreet
-                        ? `Coleta agendada em: ${addressStreet}, nº ${addressNumber || "S/N"} — ${addressNeighborhood || "Bairro"}`
+                        ? `Coleta agendada em: ${addressStreet}, nº ${addressNumber || "s/n"} — ${addressNeighborhood || "Bairro"}`
                         : "Informe o endereço de coleta no formulário...")
                     : "O tutor fará a entrega e retirada diretamente na unidade."}
                 </p>
@@ -460,8 +460,8 @@ export default function CadastroPage() {
             </div>
             <div className="mt-6 pt-4 border-t-2 border-ink flex justify-between items-center">
               <div className="font-mono text-[9px] text-zinc-500">
-                EMISSÃO DIGITAL // PINK DOG SYSTEM<br />
-                SISTEMA INTEGRADO DE CADASTRO
+                Cadastro digital<br />
+                Sistema integrado de cadastro
               </div>
               <div className="font-mono text-xl tracking-widest font-black select-none">||| | |||| | ||</div>
             </div>
@@ -470,7 +470,7 @@ export default function CadastroPage() {
           <div className="p-4 bg-yellow-200/80 border-[3px] border-ink shadow-brutal-sm font-mono text-xs">
             <div className="font-bold flex items-center gap-1.5 mb-1 text-yellow-950">
               <span>🚐</span>
-              <span>COMO FUNCIONA O PET TÁXI:</span>
+              <span>Como funciona o Pet Táxi:</span>
             </div>
             <ul className="space-y-1 text-zinc-800 text-[11px]">
               <li>• O motorista envia notificação no WhatsApp 15 minutos antes de chegar.</li>

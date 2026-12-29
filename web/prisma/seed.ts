@@ -1,188 +1,83 @@
 import { PrismaClient } from '@prisma/client'
 import { hashPassword } from '../src/lib/auth'
 
+// Seed de desenvolvimento: APAGA tudo e recria o petshop de demonstração (Pink Dog, fictícia).
+// A conta da plataforma (SUPERADMIN) vem das variáveis PLATFORM_ADMIN_EMAIL / PLATFORM_ADMIN_PASSWORD do .env.
 const prisma = new PrismaClient()
+const DEMO = 'demo-pinkdog'
 
 async function main() {
-  // Clean existing data
   await prisma.appointment.deleteMany()
   await prisma.pet.deleteMany()
   await prisma.client.deleteMany()
   await prisma.service.deleteMany()
   await prisma.staffMember.deleteMany()
+  await prisma.invite.deleteMany()
   await prisma.user.deleteMany()
+  await prisma.tenant.deleteMany()
 
-  // 1. Usuarios / Staff
-  const admin = await prisma.user.create({
-    data: {
-      email: 'admin@pinkdog.vet',
-      password: hashPassword('admin123'),
-      name: 'Beatriz Nogueira',
-      role: 'ADMIN',
-    },
+  await prisma.tenant.create({
+    data: { id: DEMO, name: 'Pink Dog', slug: 'pinkdog', city: 'São Paulo', status: 'ACTIVE', plan: 'FULL', isDemo: true, hasVet: true, hasPetTaxi: true },
   })
 
-  const vet = await prisma.user.create({
-    data: {
-      email: 'vet@pinkdog.vet',
-      password: hashPassword('vet123'),
-      name: 'Dra. Camila Pink',
-      role: 'VET',
-    },
-  })
-
-  const groomer = await prisma.user.create({
-    data: {
-      email: 'spa@pinkdog.vet',
-      password: hashPassword('spa123'),
-      name: 'Mariana Rocha',
-      role: 'GROOMER',
-    },
-  })
+  // 1. Equipe da demo
+  const mk = (email: string, password: string, name: string, role: string) =>
+    prisma.user.create({ data: { email, password: hashPassword(password), name, role, tenantId: DEMO } })
+  const owner = await mk('admin@pinkdog.vet', 'admin123', 'Beatriz Nogueira', 'OWNER')
+  const vet = await mk('vet@pinkdog.vet', 'vet123', 'Dra. Camila Pink', 'VET')
+  const groomer = await mk('spa@pinkdog.vet', 'spa123', 'Mariana Rocha', 'GROOMER')
+  const driver = await mk('motorista@pinkdog.vet', 'motorista123', 'Marcos Silva', 'DRIVER')
 
   await prisma.staffMember.createMany({
     data: [
-      {
-        userId: admin.id,
-        name: 'Beatriz Nogueira',
-        sector: 'GERAL',
-        roleTitle: 'Gerente de Atendimento',
-        status: 'ACTIVE',
-        permAdvanceStages: true,
-        permEditRecords: true,
-        permFinancial: true,
-      },
-      {
-        userId: vet.id,
-        name: 'Dra. Camila Pink',
-        sector: 'VET',
-        roleTitle: 'Medica Veterinaria Chefe',
-        crmv: 'CRMV-SP 44.912',
-        status: 'ACTIVE',
-        permAdvanceStages: true,
-        permEditRecords: true,
-        permFinancial: false,
-      },
-      {
-        userId: groomer.id,
-        name: 'Mariana Rocha',
-        sector: 'SPA',
-        roleTitle: 'Groomer Senior',
-        status: 'ACTIVE',
-        permAdvanceStages: true,
-        permEditRecords: false,
-        permFinancial: false,
-      },
+      { tenantId: DEMO, userId: owner.id, name: 'Beatriz Nogueira', sector: 'GERAL', roleTitle: 'Dona', permAdvanceStages: true, permEditRecords: true, permFinancial: true },
+      { tenantId: DEMO, userId: vet.id, name: 'Dra. Camila Pink', sector: 'VET', roleTitle: 'Medica Veterinaria Chefe', crmv: 'CRMV-SP 44.912', permAdvanceStages: true, permEditRecords: true },
+      { tenantId: DEMO, userId: groomer.id, name: 'Mariana Rocha', sector: 'SPA', roleTitle: 'Groomer Senior', permAdvanceStages: true },
+      { tenantId: DEMO, userId: driver.id, name: 'Marcos Silva', sector: 'GERAL', roleTitle: 'Motorista do Táxi Dog' },
     ],
   })
 
-  // 2. Servicos
+  // 2. Serviços
   await prisma.service.createMany({
     data: [
-      { name: 'Banho Relax & Hidratacao', category: 'BATH', price: 65, durationMin: 60 },
-      { name: 'SPA & Tosa da Raca', category: 'GROOMING', price: 90, durationMin: 90 },
-      { name: 'Consulta Clinica Geral', category: 'VET_CONSULT', price: 140, durationMin: 30 },
-      { name: 'Vacina V10 / V8 Importada', category: 'VACCINE', price: 110, durationMin: 15 },
-      { name: 'Check-up Preventivo Anual', category: 'CHECKUP', price: 290, durationMin: 45 },
+      { tenantId: DEMO, name: 'Banho Relax & Hidratacao', category: 'BATH', price: 65, durationMin: 60 },
+      { tenantId: DEMO, name: 'SPA & Tosa da Raca', category: 'GROOMING', price: 90, durationMin: 90 },
+      { tenantId: DEMO, name: 'Consulta Clinica Geral', category: 'VET_CONSULT', price: 140, durationMin: 30 },
+      { tenantId: DEMO, name: 'Vacina V10 / V8 Importada', category: 'VACCINE', price: 110, durationMin: 15 },
+      { tenantId: DEMO, name: 'Check-up Preventivo Anual', category: 'CHECKUP', price: 290, durationMin: 45 },
     ],
   })
 
-  // 3. Clientes & Pets
-  const client1 = await prisma.client.create({
-    data: {
-      name: 'Igor Torres',
-      phone: '(11) 98841-3320',
-      email: 'igor@email.com',
-    },
-  })
-
-  const pet1 = await prisma.pet.create({
-    data: {
-      name: 'Shaggy',
-      species: 'DOG',
-      breed: 'Golden Retriever',
-      weight: 31,
-      alert: 'Nao utilizar secador na potencia maxima',
-      clientId: client1.id,
-    },
-  })
-
-  const client2 = await prisma.client.create({
-    data: {
-      name: 'Fernanda Lima',
-      phone: '(11) 97123-4567',
-    },
-  })
-
-  const pet2 = await prisma.pet.create({
-    data: {
-      name: 'Pacoca',
-      species: 'DOG',
-      breed: 'Bulldog Frances',
-      weight: 12,
-      alert: 'Respiracao ruidosa tipica. Evitar estresse.',
-      clientId: client2.id,
-    },
-  })
-
-  const client3 = await prisma.client.create({
-    data: {
-      name: 'Carlos Eduardo',
-      phone: '(11) 99876-1234',
-    },
-  })
-
-  const pet3 = await prisma.pet.create({
-    data: {
-      name: 'Luna',
-      species: 'DOG',
-      breed: 'Spitz Alemao',
-      weight: 4,
-      clientId: client3.id,
-    },
-  })
+  // 3. Tutores & pets
+  const client1 = await prisma.client.create({ data: { tenantId: DEMO, name: 'Igor Torres', phone: '(11) 98841-3320', email: 'igor@email.com', address: 'Rua das Acácias, 120' } })
+  const pet1 = await prisma.pet.create({ data: { name: 'Shaggy', species: 'DOG', breed: 'Golden Retriever', weight: 31, alert: 'Nao utilizar secador na potencia maxima', clientId: client1.id } })
+  const client2 = await prisma.client.create({ data: { tenantId: DEMO, name: 'Fernanda Lima', phone: '(11) 97123-4567' } })
+  const pet2 = await prisma.pet.create({ data: { name: 'Pacoca', species: 'DOG', breed: 'Bulldog Frances', weight: 12, alert: 'Respiracao ruidosa tipica. Evitar estresse.', clientId: client2.id } })
+  const client3 = await prisma.client.create({ data: { tenantId: DEMO, name: 'Carlos Eduardo', phone: '(11) 99876-1234' } })
+  const pet3 = await prisma.pet.create({ data: { name: 'Luna', species: 'DOG', breed: 'Spitz Alemao', weight: 4, clientId: client3.id } })
 
   // 4. Agendamentos de hoje
   const today = new Date()
   today.setHours(0, 0, 0, 0)
-
-  const bathService = await prisma.service.findFirst({ where: { category: 'BATH' } })
-  const vetService = await prisma.service.findFirst({ where: { category: 'VET_CONSULT' } })
-  const groomingService = await prisma.service.findFirst({ where: { category: 'GROOMING' } })
+  const svc = (category: string) => prisma.service.findFirstOrThrow({ where: { tenantId: DEMO, category } })
+  const [bath, consult, grooming] = await Promise.all([svc('BATH'), svc('VET_CONSULT'), svc('GROOMING')])
 
   await prisma.appointment.createMany({
     data: [
-      {
-        date: today,
-        time: '09:00',
-        status: 'COMPLETED',
-        petId: pet1.id,
-        serviceId: bathService!.id,
-        groomerId: groomer.id,
-        priceCharged: 65,
-        isPaid: true,
-        paymentMethod: 'PIX',
-        notes: 'Tosa higienica e unhas aparadas.',
-      },
-      {
-        date: today,
-        time: '11:30',
-        status: 'WAITING',
-        petId: pet2.id,
-        serviceId: vetService!.id,
-        vetId: vet.id,
-        notes: 'Avaliacao de secrecao ocular cronica.',
-      },
-      {
-        date: today,
-        time: '14:00',
-        status: 'SCHEDULED',
-        petId: pet3.id,
-        serviceId: groomingService!.id,
-        groomerId: groomer.id,
-      },
+      { tenantId: DEMO, date: today, time: '09:00', status: 'COMPLETED', petId: pet1.id, serviceId: bath.id, groomerId: groomer.id, priceCharged: 65, isPaid: true, paymentMethod: 'PIX', notes: 'Tosa higienica e unhas aparadas.' },
+      { tenantId: DEMO, date: today, time: '11:30', status: 'WAITING', petId: pet2.id, serviceId: consult.id, vetId: vet.id, notes: 'Avaliacao de secrecao ocular cronica.' },
+      { tenantId: DEMO, date: today, time: '14:00', status: 'SCHEDULED', petId: pet3.id, serviceId: grooming.id, groomerId: groomer.id },
     ],
   })
+
+  // 5. Conta da plataforma (você)
+  const pe = process.env.PLATFORM_ADMIN_EMAIL
+  const pp = process.env.PLATFORM_ADMIN_PASSWORD
+  if (pe && pp) {
+    await prisma.user.create({ data: { email: pe.toLowerCase(), password: hashPassword(pp), name: 'Plataforma', role: 'SUPERADMIN' } })
+  } else {
+    console.log('Aviso: PLATFORM_ADMIN_EMAIL/PLATFORM_ADMIN_PASSWORD não definidos; conta da plataforma não criada.')
+  }
 
   console.log('Seed concluido com sucesso!')
 }

@@ -8,12 +8,15 @@ export type JWTPayload = {
   email: string
   name: string
   role: string
+  tenantId: string | null // petshop da pessoa; null só para SUPERADMIN
   iat: number
   exp: number
 }
 
-export async function signToken(payload: { sub: string; email: string; name: string; role: string }) {
-  return new SignJWT({ sub: payload.sub, email: payload.email, name: payload.name, role: payload.role })
+export type TokenInput = { sub: string; email: string; name: string; role: string; tenantId: string | null }
+
+export async function signToken(payload: TokenInput) {
+  return new SignJWT({ sub: payload.sub, email: payload.email, name: payload.name, role: payload.role, tenantId: payload.tenantId })
     .setProtectedHeader({ alg: 'HS256' })
     .setExpirationTime('8h')
     .sign(SECRET)

@@ -1,23 +1,207 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root {
-  --font-body: 'Space Grotesk', sans-serif;
-  --font-title: 'Bebas Neue', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-}
+@import "tailwindcss";
+@config "../../tailwind.config.ts";
 
 body {
-  background-color: #FAF5EC;
-  color: #161616;
+  background-color: #F1ECDE;
+  color: #181818;
   background-image:
-    radial-gradient(rgba(22, 22, 22, 0.05) 1px, transparent 0),
-    linear-gradient(to right, rgba(22, 22, 22, 0.02) 1px, transparent 1px);
-  background-size: 16px 16px, 32px 32px;
+    radial-gradient(rgba(24, 24, 24, 0.045) 1px, transparent 0),
+    linear-gradient(to right, rgba(24, 24, 24, 0.015) 1px, transparent 1px);
+  background-size: 14px 14px, 42px 42px;
 }
 
 ::selection {
-  background: #FF5882;
+  background: #F05D84;
   color: white;
 }
+
+/* Marquee animation */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+/* Bubble float animation */
+@keyframes bubbleFloat {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-8px) rotate(2deg); }
+}
+
+/* Live dot (ref: tutor.html) */
+@keyframes livePulse {
+  0%, 100% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.15); opacity: 1; }
+}
+.live-dot { animation: livePulse 2s infinite ease-in-out; }
+
+/* Feedback tátil de toque (ref: tutor.html / driver.html) */
+.touch-press:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #181818;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .animate-marquee { animation: none; }
+}
+
+/* =========================================================
+   /para-clinicas — mundo "Caderno de Agenda" (escopo .ap)
+   capa azul-royal, folha pautada, tinta de caneta, post-it, marca-texto verde (só Pet Táxi)
+   ========================================================= */
+.ap {
+  --ap-cover: #1f4fa8;
+  --ap-cover-deep: #173d85;
+  --ap-paper: #ffffff;
+  --ap-rule: #c9d8f0;
+  --ap-margin: #d7263d;
+  --ap-ink: #13244f;
+  --ap-pen: #1d3fa0;
+  --ap-postit: #ffe45c;
+  --ap-highlight: #b9f27c;
+  --ap-muted: #4a5878;
+  background-color: var(--ap-cover);
+  /* trama fosca de capa de agenda */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,.025) 0 2px, transparent 2px 6px),
+    repeating-linear-gradient(-45deg, rgba(0,0,0,.035) 0 2px, transparent 2px 6px);
+  color: #fff;
+  caret-color: var(--ap-pen);
+}
+.ap ::selection { background: var(--ap-rule); color: var(--ap-ink); }
+.ap :focus-visible { outline: 3px solid #ffffff; outline-offset: 3px; border-radius: 4px; }
+.ap .ap-sheet :focus-visible,
+.ap .ap-postit :focus-visible { outline-color: var(--ap-pen); }
+
+/* folha pautada com margem vermelha */
+.ap-sheet {
+  background-color: var(--ap-paper);
+  background-image:
+    linear-gradient(90deg, transparent 47px, var(--ap-margin) 47px, var(--ap-margin) 49px, transparent 49px),
+    repeating-linear-gradient(to bottom, transparent 0 39px, var(--ap-rule) 39px 40px);
+  background-position: 0 0, 0 52px;
+  color: var(--ap-ink);
+}
+.ap-sheet-plain { background-image: repeating-linear-gradient(to bottom, transparent 0 39px, var(--ap-rule) 39px 40px); background-position: 0 52px; }
+
+/* espiral de arame: furo em cada página + arco de arame desenhado (SVG plano, sem bevel) */
+.ap-spiral {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='30' height='26'%3E%3Ccircle cx='3' cy='16' r='2.6' fill='%230b2a66'/%3E%3Ccircle cx='27' cy='16' r='2.6' fill='%230b2a66'/%3E%3Cpath d='M3 16C6 3 24 3 27 16' fill='none' stroke='%23596476' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M3 16C6 3 24 3 27 16' fill='none' stroke='%23d9dee6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 30px 26px;
+  background-repeat: repeat-y;
+  background-position: center 6px;
+}
+.ap-spiral-h {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='30'%3E%3Ccircle cx='16' cy='3' r='2.6' fill='%230b2a66'/%3E%3Ccircle cx='16' cy='27' r='2.6' fill='%230b2a66'/%3E%3Cpath d='M16 3C3 6 3 24 16 27' fill='none' stroke='%23596476' stroke-width='4.4' stroke-linecap='round'/%3E%3Cpath d='M16 3C3 6 3 24 16 27' fill='none' stroke='%23d9dee6' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-size: 26px 30px;
+  background-repeat: repeat-x;
+  background-position: 6px center;
+}
+/* barra de rolagem da página no mundo da agenda */
+html:has(.ap) { scrollbar-color: #c9d8f0 #173d85; }
+html:has(.ap)::-webkit-scrollbar-track { background: #173d85; }
+html:has(.ap)::-webkit-scrollbar-thumb { background: #c9d8f0; border: 2px solid #173d85; border-radius: 6px; }
+
+/* entrada à caneta que é "passada a limpo" */
+/* risco de caneta por linha (funciona quando a anotação quebra em duas linhas) */
+.ap-entry {
+  display: inline;
+  background-image: linear-gradient(var(--ap-pen), var(--ap-pen));
+  background-repeat: no-repeat;
+  background-position: 0 58%;
+  background-size: 0% 3px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-size .55s cubic-bezier(.16,1,.3,1), opacity .7s cubic-bezier(.16,1,.3,1);
+}
+.ap-entry[data-done="true"] { opacity: .8; background-size: 100% 3px; }
+
+/* linha do sistema que "acende" */
+.ap-row { transition: background-color .6s cubic-bezier(.16,1,.3,1), box-shadow .6s cubic-bezier(.16,1,.3,1), opacity .6s cubic-bezier(.16,1,.3,1); }
+.ap-row[data-lit="false"] { opacity: .55; }
+.ap-row[data-lit="true"] { opacity: 1; }
+.ap-row[data-flash="true"] { box-shadow: 0 0 0 3px var(--ap-pen); }
+
+.ap-highlight { background: linear-gradient(transparent 12%, var(--ap-highlight) 12%, var(--ap-highlight) 88%, transparent 88%); }
+
+.ap-postit {
+  background: var(--ap-postit);
+  color: var(--ap-ink);
+  box-shadow: 0 1px 1px rgba(0,0,0,.08), 0 14px 28px -10px rgba(10,25,70,.55);
+}
+.ap-input {
+  width: 100%; background: rgba(255,255,255,.75); border: 0; border-bottom: 2px solid var(--ap-ink);
+  padding: 8px 4px 6px; font-size: 16px; color: var(--ap-ink); border-radius: 2px 2px 0 0;
+}
+.ap-input::placeholder { color: #6b6332; }
+.ap-input[aria-invalid="true"] { border-bottom-color: var(--ap-margin); background: rgba(255,255,255,.95); }
+
+/* aba de divisória */
+.ap-tab { transition: transform .35s cubic-bezier(.16,1,.3,1), background-color .2s; }
+.ap-tab:hover { transform: translateX(4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-entry, .ap-row, .ap-tab { transition: none; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1ECDE;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #181818;
+  border-radius: 0px;
+}
+
+/* =========================================================
+   .pd — telas da demo no mundo "Caderno de Agenda".
+   Traduz as classes do visual antigo para os tokens do .ap (regras fora de @layer vencem as utilitárias).
+   ========================================================= */
+html:has(.ap) body { background: #1f4fa8; }
+.pd, .pd :is(.font-mono, .font-syne, .font-title, .font-hand, .font-body) { font-family: var(--ap-font-sys), sans-serif; }
+.pd :is(.font-syne, .font-title) { font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
+.pd .font-hand { font-style: normal; }
+.pd .uppercase { text-transform: none; }
+.pd :is(.tracking-wider, .tracking-widest) { letter-spacing: 0; }
+.pd :is(.text-\[9px\], .text-\[10px\]) { font-size: 12px; }
+.pd :is(.text-\[11px\], .text-xs) { font-size: 13.5px; line-height: 1.4; }
+.pd .text-sm { font-size: 15px; }
+.pd :focus-visible { outline-color: var(--ap-pen); outline-offset: 1px; }
+
+/* papel e linhas */
+.pd :is(.bg-white, .bg-paper, .bg-paper\/95) { background-color: #fff; color: var(--ap-ink); }
+.pd :is(.bg-zinc-50, .bg-zinc-100, .bg-paper-dark, .bg-paper-dark\/30, .bg-yellow-50, .bg-pink-50, .bg-sky-50) { background-color: #f3f6fc; color: var(--ap-ink); }
+.pd :is(.bg-zinc-200, .bg-zinc-200\/70, .bg-zinc-300, .bg-sky-100, .bg-sky-200, .bg-sky-300, .bg-sky-400) { background-color: #c9d8f0; color: var(--ap-ink); }
+.pd :is(.bg-pink-100, .bg-pink-200, .bg-red-100) { background-color: #ffd0d6; color: var(--ap-ink); }
+.pd :is(.bg-amber-50\/70, .bg-amber-100, .bg-amber-200, .bg-yellow-100, .bg-yellow-200, .bg-purple-200) { background-color: #e7e2ff; color: var(--ap-ink); }
+.pd :is(.bg-emerald-50, .bg-emerald-50\/60, .bg-emerald-50\/80, .bg-emerald-100, .bg-emerald-200, .bg-emerald-300, .bg-green-200) { background-color: #dfeee0; color: var(--ap-ink); }
+.pd [class*="shadow"] { box-shadow: none; }
+.pd :is(.border, .border-2, .border-4, .border-\[3px\], .border-t, .border-b, .border-t-2, .border-b-2, .border-b-\[3px\]):not(.border-red-600, .border-red-400) { border-color: var(--ap-rule); }
+.pd :is(.border-4, .border-\[3px\]) { border-width: 2px; }
+.pd .border-b-\[3px\] { border-bottom-width: 2px; }
+.pd [class*="divide-"] > * { border-color: var(--ap-rule); }
+.pd :is(.border, .border-2, .border-4, .border-\[3px\]):not(.rounded-full) { border-radius: 6px; }
+.pd :is(button, a, input, select, textarea, span):is(.border, .border-2, .border-\[3px\]):not(.rounded-full) { border-radius: 3px; }
+
+/* tinta */
+.pd :is(.text-ink, .text-black, .text-zinc-700, .text-zinc-800, .text-zinc-900, [class*="text-emerald-"], [class*="text-green-"], [class*="text-amber-"], [class*="text-yellow-"], [class*="text-purple-"]) { color: var(--ap-ink); }
+.pd :is([class*="text-zinc-3"], [class*="text-zinc-4"], [class*="text-zinc-5"], .text-zinc-600, [class*="text-ink/"]) { color: var(--ap-muted); }
+.pd :is([class*="text-pink-"], [class*="text-sky-"], .text-retro-cyan, .text-retro-gold) { color: var(--ap-pen); }
+.pd :is(.text-red-600, .text-red-700, .text-red-800) { color: #a3172b; }
+
+/* preenchidos: ação e etapa atual em tinta azul-marinho; Pet Táxi no marca-texto verde */
+.pd :is(.bg-ink, .bg-black, .bg-\[\#18181B\], .bg-pink-400, .bg-pink-500, .bg-pink-pop, .bg-\[\#F472B6\]) { background-color: var(--ap-ink); color: #fff; }
+.pd :is(.bg-emerald-500, .bg-emerald-600, .bg-emerald-700, .bg-green-500, .bg-sky-500, .bg-purple-600, .bg-retro-gold, .bg-retro-cyan, .bg-zinc-400) { background-color: var(--ap-pen); color: #fff; }
+.pd :is(.bg-pink-400, .bg-pink-500, .bg-pink-pop, .bg-\[\#F472B6\]) :is(span) { color: inherit; }
+.pd :is(.bg-yellow-300, .bg-yellow-400) { background-color: var(--ap-highlight); color: var(--ap-ink); }
+.pd :is(button, a):is([class*="bg-"], .border, .border-2):hover:not(:disabled) { filter: brightness(.94); }
+.pd :is(.bg-black\/60, .bg-black\/70, .bg-ink\/70) { background-color: rgba(11, 24, 56, .7); }
+.pd :is(.bg-ink, .bg-black):is(.text-paper, .text-white, .text-yellow-300) { color: #fff; }

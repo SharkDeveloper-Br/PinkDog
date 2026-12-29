@@ -1,13 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { staffUpdateSchema } from '@/lib/schemas'
-import { withAuthRole, badRequest, notFound, serverError } from '@/lib/api-utils'
-import { Prisma } from '@prisma/client'
+import { withTenant, MANAGER_ROLES, OWNER_ROLES, badRequest, notFound, serverError } from '@/lib/api-utils'
 
 export async function GET(req: NextRequest) {
-  return withAuthRole(req, ['ADMIN', 'RECEPTION'], async () => {
+  return withTenant(req, MANAGER_ROLES, async (user) => {
     try {
       const staff = await prisma.staffMember.findMany({
+        where: { tenantId: user.tenantId },
         include: { user: { select: { id: true, email: true, name: true, role: true, isActive: true } } },
         orderBy: { createdAt: 'desc' },
       })
@@ -20,24 +20,18 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  return withAuthRole(req, ['ADMIN'], async () => {
+  return withTenant(req, OWNER_ROLES, async (user) => {
     try {
-      const body = await req.json()
-      const parsed = staffUpdateSchema.safeParse(body)
+      const parsed = staffUpdateSchema.safeParse(await req.json())
       if (!parsed.success) {
         return badRequest(parsed.error.issues.map((i: { message: string }) => i.message).join(', '))
       }
-
       const { id, ...data } = parsed.data
-      const updated = await prisma.staffMember.update({
-        where: { id },
-        data,
-      })
-      return NextResponse.json(updated)
+      const r = await prisma.staffMember.updateMany({ where: { id, tenantId: user.tenantId }, data })
+      if (r.count === 0) return notFound('Funcionario nao encontrado')
+      return NextResponse.json(await prisma.staffMember.findUnique({ where: { id } }))
     } catch (error) {
       console.error('PATCH /api/staff error:', error)
-      const err = error as { code?: string }
-      if (err.code === 'P2025') return notFound('Funcionario nao encontrado')
       return serverError()
     }
   })

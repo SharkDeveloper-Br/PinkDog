@@ -11,6 +11,50 @@ datasource db {
 }
 
 // ==========================================
+// 0. PETSHOPS (multi-cliente: cada petshop tem seus dados separados)
+// ==========================================
+
+model Tenant {
+  id              String   @id @default(uuid())
+  name            String
+  slug            String   @unique
+  city            String?
+  whatsapp        String?
+  status          String   @default("ONBOARDING") // ONBOARDING, ACTIVE, SUSPENDED
+  plan            String   @default("FOUNDER")    // FOUNDER, FULL
+  isDemo          Boolean  @default(false)
+  // respostas do cadastro do dono (aquecimento do lead)
+  size            String?  // ATE_10, DE_10_A_30, MAIS_30 (atendimentos/dia)
+  schedulingToday String?  // CADERNO, WHATSAPP, OUTRO_SISTEMA, NADA
+  pains           String?  // JSON: lista de dores marcadas
+  wants           String?  // JSON: lista do que quer usar
+  hasVet          Boolean  @default(false)
+  hasPetTaxi      Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  users        User[]
+  staff        StaffMember[]
+  clients      Client[]
+  services     Service[]
+  appointments Appointment[]
+  products     Product[]
+  invites      Invite[]
+}
+
+model Invite {
+  id         String    @id @default(uuid())
+  tenantId   String
+  tenant     Tenant    @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  name       String
+  role       String    // RECEPTION, GROOMER, VET, DRIVER
+  token      String    @unique
+  createdAt  DateTime  @default(now())
+  expiresAt  DateTime
+  acceptedAt DateTime?
+}
+
+// ==========================================
 // 1. AUTENTICACAO & USUARIOS
 // ==========================================
 
@@ -19,8 +63,10 @@ model User {
   email     String   @unique
   password  String   // hash bcrypt
   name      String
-  role      String   // ADMIN, VET, GROOMER, RECEPTION
+  role      String   // OWNER, ADMIN (legado = dono), RECEPTION, GROOMER, VET, DRIVER, SUPERADMIN (plataforma)
   isActive  Boolean  @default(true)
+  tenantId  String?  // nulo so para SUPERADMIN
+  tenant    Tenant?  @relation(fields: [tenantId], references: [id])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -43,6 +89,8 @@ model StaffMember {
   roleTitle     String   // Cargo especifico ex: "Groomer Senior"
   crmv          String?  // CRMV-SP xxx (somente veterinarios)
   status        String   @default("ACTIVE") // ACTIVE, OFF_DUTY, VACATION, INACTIVE
+  tenantId      String
+  tenant        Tenant   @relation(fields: [tenantId], references: [id])
 
   // Permissoes operacionais
   permAdvanceStages Boolean @default(false)
@@ -64,11 +112,16 @@ model StaffMember {
 model Client {
   id        String   @id @default(uuid())
   name      String
-  phone     String   @unique
+  phone     String
   email     String?
-  cpf       String?  @unique
+  cpf       String?
   address   String?
   password  String?  // hash bcrypt — populado no cadastro online
+  tenantId  String
+  tenant    Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, phone])
+  @@unique([tenantId, cpf])
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -113,6 +166,8 @@ model Service {
   price       Float
   durationMin Int      // Duracao estimada em minutos
   isActive    Boolean  @default(true)
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -130,6 +185,8 @@ model Appointment {
   time        String   // Horario (HH:MM)
 
   status      String   @default("SCHEDULED")
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
   currentStep Int      @default(0)
 
   checklist   String?
@@ -192,7 +249,11 @@ model Product {
   id          String   @id @default(uuid())
   name        String
   category    String   // VACCINE, MEDICATION, SHAMPOO, FOOD, SUPPLY, OTHER
-  sku         String   @unique
+  sku         String
+  tenantId    String
+  tenant      Tenant   @relation(fields: [tenantId], references: [id])
+
+  @@unique([tenantId, sku])
   description String?
   unit        String
   minStock    Int      @default(0)
@@ -220,6 +281,42 @@ model InventoryMovement {
 
   staffId   String
   staff     StaffMember @relation(fields: [staffId], references: [id])
+}
+
+// ==========================================
+// 8b. INTERESSADOS NO SISTEMA (pagina /para-clinicas)
+// ==========================================
+
+model Lead {
+  id        String   @id @default(uuid())
+  name      String?  // pessoa de contato (vazio quando veio da prospecção)
+  business  String   // nome do petshop / clinica
+  city      String
+  whatsapp  String
+  phoneKey  String?  // só dígitos, sem 55: liga o lead ao cadastro em /comecar
+  // NEW, CONTACTED, REPLIED, DEMO, SIGNED_UP, DISCARDED
+  status    String   @default("NEW")
+  source    String   @default("INBOUND") // INBOUND (formulário), MAPS (Google Places), MANUAL
+  // dados da prospecção
+  placeId        String?  @unique // Google Places: evita duplicado
+  neighborhood   String?
+  address        String?
+  website        String?
+  instagram      String?
+  mapsUrl        String?
+  rating         Float?
+  reviews        Int?
+  hasPetTaxi     Boolean?          // null = não sabemos ainda
+  score          Int?              // 0-100, ver .claude/skills/qualificar-lead
+  pitch          String?           // 1ª mensagem personalizada
+  notes          String?
+  lastContactAt  DateTime?
+  nextFollowUpAt DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @default(now()) @updatedAt
+
+  @@index([phoneKey])
+  @@index([status])
 }
 
 // ==========================================

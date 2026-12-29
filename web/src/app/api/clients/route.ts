@@ -1,20 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { clientCreateSchema } from '@/lib/schemas'
-import { withAuth, badRequest, serverError } from '@/lib/api-utils'
+import { withTenant, STAFF_ROLES, badRequest, serverError } from '@/lib/api-utils'
 
 export async function GET(req: NextRequest) {
-  return withAuth(req, async () => {
+  return withTenant(req, STAFF_ROLES, async (user) => {
     try {
       const { searchParams } = new URL(req.url)
       const q = searchParams.get('q') || ''
       const clients = await prisma.client.findMany({
         where: {
-          OR: [
-            { name: { contains: q } },
-            { phone: { contains: q } },
-            { pets: { some: { name: { contains: q } } } },
-          ],
+          tenantId: user.tenantId,
+          OR: [{ name: { contains: q } }, { phone: { contains: q } }, { pets: { some: { name: { contains: q } } } }],
         },
         include: { pets: true },
         orderBy: { createdAt: 'desc' },
@@ -28,17 +25,16 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
-  return withAuth(req, async () => {
+  return withTenant(req, STAFF_ROLES, async (user) => {
     try {
-      const body = await req.json()
-      const parsed = clientCreateSchema.safeParse(body)
+      const parsed = clientCreateSchema.safeParse(await req.json())
       if (!parsed.success) {
         return badRequest(parsed.error.issues.map((i: { message: string }) => i.message).join(', '))
       }
-
       const { name, phone, email, cpf, address, pet } = parsed.data
       const client = await prisma.client.create({
         data: {
+          tenantId: user.tenantId,
           name,
           phone,
           email,
@@ -64,7 +60,7 @@ export async function POST(req: NextRequest) {
     } catch (error) {
       console.error('POST /api/clients error:', error)
       const err = error as { code?: string }
-      if (err.code === 'P2002') return badRequest('CPF ou email ja cadastrado')
+      if (err.code === 'P2002') return badRequest('Telefone ou CPF já cadastrado neste petshop')
       return serverError()
     }
   })
